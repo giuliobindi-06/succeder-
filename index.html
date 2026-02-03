@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Per Sara ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #7b2cbf, #c77dff);
+    color: white;
+    text-align: center;
+}
+
+.page {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    padding: 40px 20px;
+    min-height: 100vh;
+}
+
+.page.active {
+    display: flex;
+}
+
+h1 { font-size: 2.4rem; }
+h2 { font-size: 2rem; }
+
+p {
+    font-size: 1.25rem;
+    line-height: 1.5;
+}
+
+button {
+    padding: 16px 30px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    background: #ff4d6d;
+    color: white;
+}
+
+.cards {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+    max-width: 420px;
+}
+
+.card {
+    background: rgba(255,255,255,0.15);
+    padding: 20px;
+    border-radius: 20px;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 16px;
+    margin-bottom: 12px;
+}
+
+#countdown {
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 26px;
+    animation: fall 4s linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGINA 1 -->
+<div class="page active" id="page1">
+    <h1>Sarina </h1>
+    <p>Sai che succede<br><strong>tra 25 giorni?</strong></p>
+    <button onclick="nextPage(2)">Dimmi di più 👀</button>
+</div>
+
+<!-- PAGINA 2 -->
+<div class="page" id="page2">
+    <h2>In un arco di tempo come questo…</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Albert_Einstein_Head.jpg">
+            <p>
+                🧠 Albert Einstein ha cambiato per sempre il modo in cui
+                comprendiamo il tempo e lo spazio, dimostrando che
+                le idee più grandi nascono con calma e dedizione.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4f/ChatGPT_logo.svg">
+            <p>
+                🤖 L’intelligenza artificiale è diventata parte della vita quotidiana,
+                trasformando il modo in cui studiamo, lavoriamo
+                e comunichiamo.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Apollo_11_liftoff.jpg">
+            <p>
+                🚀 L’uomo è arrivato sulla Luna,
+                dimostrando che con fiducia e collaborazione
+                anche i sogni impossibili possono diventare realtà.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Sea_turtle_gili_islands.jpg">
+            <p>
+                🐢 Le tartarughe marine attraversano oceani interi,
+                crescendo lentamente ma senza mai perdere la direzione.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Lionel_Messi_Argentina_WC_2022.jpg">
+            <p>
+                ⚽ Dopo una vita di sacrifici,
+                Messi ha raggiunto il sogno che inseguiva da sempre,
+                dimostrando che la costanza ripaga.
+            </p>
+        </div>
+
+    </div>
+
+    <button onclick="nextPage(3)">E noi? </button>
+</div>
+
+<!-- PAGINA 3 -->
+<div class="page" id="page3">
+    <h1> Sara… </h1>
+    <h2>tra 25 giorni<br>facciamo <strong>2 anni!!!</strong></h2>
+
+    <div id="countdown"></div>
+
+    <p>731 insieme! ci pensi?<br>e sceglierei sempre noi.</p>
+
+    <iframe
+        width="0"
+        height="0"
+        src="https://www.youtube.com/embed/yKNxeF4KMsY?autoplay=1&loop=1&playlist=yKNxeF4KMsY"
+        frameborder="0"
+        allow="autoplay">
+    </iframe>
+</div>
+
+<script>
+function nextPage(n) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + n).classList.add('active');
+    window.scrollTo(0, 0);
+
+    if (n === 3) {
+        startHearts();
+        startCountdown();
+    }
+}
+
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "🫰";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+}
+
+function startCountdown() {
+    const targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + 25);
+
+    const el = document.getElementById("countdown");
+
+    setInterval(() => {
+        const now = new Date();
+        const diff = targetDate - now;
+
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+
+        el.innerHTML = `⏳ Mancano ${d} giorni ${h}h ${m}m ${s}s`;
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
